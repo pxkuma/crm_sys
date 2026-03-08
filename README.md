@@ -9,10 +9,10 @@ A full-stack lead management CRM built for a real estate publishing company. Tra
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
 
-### Pipeline View
+### AI Sentiment Analysis
 ![Pipeline](screenshots/pipeline.png)
 
-### AI Sentiment Analysis
+### Pipeline View
 ![AI Analysis](screenshots/ai-analysis.png)
 
 ### AI Analysis — Results
