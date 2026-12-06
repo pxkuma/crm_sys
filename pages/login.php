@@ -36,17 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $okUser = hash_equals($VALID_USERNAME, $username);
         $okPass = password_verify($password, $VALID_PASSWORD_HASH);
 
-        // One-time self-heal if credentials were set to chotu/chotu but hash mismatch
-        if ($okUser && !$okPass && $VALID_USERNAME === 'chotu' && $password === 'chotu') {
-            $newHash = password_hash($password, PASSWORD_DEFAULT);
-            $content = "<?php\nreturn [\n    'username' => 'chotu',\n    'password_hash' => '" . addslashes($newHash) . "',\n    'recovery_hash' => '" . addslashes($creds['recovery_hash'] ?? '') . "'\n];\n?>\n";
-            $tmp = __DIR__ . '/../config/credentials.php.tmp';
-            if (file_put_contents($tmp, $content, LOCK_EX) !== false && rename($tmp, __DIR__ . '/../config/credentials.php')) {
-                $okPass = true;
-            } else {
-                @unlink($tmp);
-            }
-        }
         if ($okUser && $okPass) {
             $_SESSION['auth_user'] = $username;
             $_SESSION['last_activity'] = time();
